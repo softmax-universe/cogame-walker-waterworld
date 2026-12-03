@@ -25,6 +25,6 @@ block:
   let cfgClient = newLlmClient(cfg)
   let cfgReq = cfgClient.requestFor("rules", "private view", 0)
   doAssert parseJson(cfgReq.body)["model"].getStr() == "google/gemini-2.5-flash"
-  let seatWins = cfgClient.requestFor("rules", "private view", 0, "anthropic/claude-haiku-4.5")
-  doAssert parseJson(seatWins.body)["model"].getStr() == "anthropic/claude-haiku-4.5"
+  let seatWins = cfgClient.requestFor("rules", "private view", 0, "anthropic/claude-haiku-5.5")
+  doAssert parseJson(seatWins.body)["model"].getStr() == "anthropic/claude-haiku-5.5"
   echo "hosted sidecar routing, seat attribution, and model selection passed"
