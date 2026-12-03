@@ -228,7 +228,7 @@ class Handler(BaseHTTPRequestHandler):
             "id": "msg_smoke",
             "type": "message",
             "role": "assistant",
-            "model": body.get("model", "anthropic/claude-haiku-4.5"),
+            "model": body.get("model", "anthropic/claude-haiku-5.5"),
             "stop_reason": "end_turn",
             "content": [{"type": "text", "text": json.dumps({
                 "mode": "sweep",
@@ -390,7 +390,7 @@ if mock_log.exists():
     reqs = [json.loads(line) for line in mock_log.read_text().splitlines() if line.strip()]
     if not reqs:
         raise SystemExit("mock LLM sidecar received zero requests")
-    if not any(r.get("slot") == "0" and r.get("model") == "anthropic/claude-haiku-4.5" for r in reqs):
+    if not any(r.get("slot") == "0" and r.get("model") == "anthropic/claude-haiku-5.5" for r in reqs):
         raise SystemExit(f"mock LLM sidecar did not see expected slot 0 model request: {reqs[:3]}")
     print(f"mock LLM sidecar verified: {len(reqs)} HTTP requests (slot 0, model={reqs[0].get('model')})")
 PY

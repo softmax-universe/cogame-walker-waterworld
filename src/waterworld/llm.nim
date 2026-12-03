@@ -120,7 +120,7 @@ proc newLlmClient*(config: GameConfig): LlmClient =
     result.model =
       if config.model.len > 0: config.model
       elif envModel.len > 0: envModel
-      else: "anthropic/claude-haiku-4.5"
+      else: "anthropic/claude-haiku-5.5"
     result.curl = newCurly()
     return
   let

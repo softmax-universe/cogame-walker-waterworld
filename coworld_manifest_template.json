@@ -211,7 +211,7 @@
       "run": ["/bin/walker-waterworld-player"],
       "env": {
         "COWORLD_LLM_ENABLED": "true",
-        "COWORLD_LLM_MODEL": "anthropic/claude-haiku-4.5",
+        "COWORLD_LLM_MODEL": "anthropic/claude-haiku-5.5",
         "PLAYER_POLICY_LABEL": "model",
         "PLAYER_PROMPT": "Coordinate with your pod to catch drifting plankton together (+10) while avoiding poison (-2) and conserving thrust."
       },
