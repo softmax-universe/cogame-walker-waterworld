@@ -179,6 +179,8 @@ proc requestFor*(
         client.bedrockUrl()
   elif client.transport == ltSidecar:
     body["model"] = %chosenModel
+    if chosenModel == "anthropic/claude-haiku-5.5":
+      body["thinking"] = %*{"type": "disabled"}
     headers["anthropic-version"] = AnthropicVersion
     result.url = client.sidecarEndpoint & "/v1/messages"
   else:
